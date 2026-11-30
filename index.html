@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Whack-a-Mole: Monster Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== MAIN MENU ===== -->
+  <section id="screen-menu" class="screen active">
+    <div class="card menu-card">
+      <div class="logo-monster" id="logoMonster"></div>
+      <h1>Whack-a-Mole<span>Monster Detective</span></h1>
+      <p class="tagline">Monster kabur dari lab rahasia! Tangkap yang jahat, lindungi yang baik.</p>
+      <button class="btn primary" id="btnPlay">▶ Mulai Kasus</button>
+      <button class="btn" id="btnLevels">🗂️ Pilih Kasus</button>
+      <button class="btn" id="btnEncy">📖 Monster Encyclopedia</button>
+      <button class="btn" id="btnHow">❓ Cara Bermain</button>
+      <div class="menu-foot">
+        <span>🏆 High score: <b id="menuHigh">0</b></span>
+        <button class="link" id="btnMute">🔊 Suara: ON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEVEL SELECT ===== -->
+  <section id="screen-levels" class="screen">
+    <div class="card wide">
+      <h2>🗂️ Daftar Kasus</h2>
+      <div id="levelList" class="level-list"></div>
+      <button class="btn" data-back>⬅ Kembali</button>
+    </div>
+  </section>
+
+  <!-- ===== ENCYCLOPEDIA ===== -->
+  <section id="screen-ency" class="screen">
+    <div class="card wide">
+      <h2>📖 Monster Encyclopedia</h2>
+      <p class="muted" id="encyProgress"></p>
+      <div id="encyGrid" class="ency-grid"></div>
+      <button class="btn" data-back>⬅ Kembali</button>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="screen-how" class="screen">
+    <div class="card wide how">
+      <h2>❓ Cara Bermain</h2>
+      <ol>
+        <li><b>Baca misi dulu.</b> Tiap kasus punya target berbeda. Jangan asal pukul!</li>
+        <li><b>Klik / tap lubang</b> saat monster target muncul.</li>
+        <li>Salah pukul monster baik = <b class="bad">-5 poin</b> dan combo hangus. <b>5 kesalahan</b> = kasus gagal.</li>
+        <li>Tangkap berturut-turut untuk <b class="gold">COMBO</b>: x3 = +10, x5 = +25, x10 = +50.</li>
+        <li>Pukul gelembung item untuk menyimpan <b>power-up</b>, lalu pakai dengan tombol atau tombol keyboard <kbd>1</kbd>–<kbd>4</kbd>.</li>
+        <li>Capai <b>skor minimal</b> untuk membuka kasus berikutnya, lalu kalahkan Boss!</li>
+      </ol>
+      <div class="power-help">
+        <div>🔍 <b>Kaca Pembesar</b><br><small>Tunjukkan identitas asli monster (5 dtk)</small></div>
+        <div>❄️ <b>Time Freeze</b><br><small>Hentikan waktu (3 dtk)</small></div>
+        <div>✨ <b>Double Score</b><br><small>Skor x2 (5 dtk)</small></div>
+        <div>🛡️ <b>Shield</b><br><small>Lindungi dari 1 kesalahan</small></div>
+      </div>
+      <p class="muted">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> power-up · <kbd>P</kbd>/<kbd>Esc</kbd> pause</p>
+      <button class="btn" data-back>⬅ Kembali</button>
+    </div>
+  </section>
+
+  <!-- ===== BRIEFING ===== -->
+  <section id="screen-brief" class="screen">
+    <div class="card wide brief">
+      <div class="case-tag" id="briefCase">CASE #001</div>
+      <div class="diff" id="briefDiff">Easy</div>
+      <h2 id="briefTitle">Rookie Detective</h2>
+      <p class="story" id="briefStory"></p>
+      <div class="mission-box">
+        <small>ACTIVE MISSION</small>
+        <b id="briefMission"></b>
+      </div>
+      <div id="briefLegend" class="legend"></div>
+      <p class="goal" id="briefGoal"></p>
+      <button class="btn primary" id="btnStart">🔎 Mulai Investigasi</button>
+      <button class="btn" data-back>⬅ Kembali</button>
+    </div>
+  </section>
+
+  <!-- ===== GAMEPLAY ===== -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <div class="hud-box" id="boxScore"><small>SKOR</small><b id="hudScore">0</b></div>
+      <div class="hud-box timer" id="boxTime"><small>WAKTU</small><b id="hudTime">0</b><div class="tbar"><i id="hudTimeBar"></i></div></div>
+      <div class="hud-box" id="boxCombo"><small>COMBO</small><b id="hudCombo">0</b></div>
+      <div class="hud-box"><small>SALAH</small><div id="hudMiss" class="pips"></div></div>
+      <button class="icon-btn" id="btnPause" title="Pause (P)">⏸</button>
+    </div>
+
+    <div class="mission" id="mission"></div>
+
+    <div class="bossbar hidden" id="bossBar">
+      <div class="boss-face" id="bossFace"></div>
+      <div class="boss-info">
+        <div class="boss-name">DR. MASTERMIND <span id="bossRage"></span></div>
+        <div class="hp"><i id="bossHp"></i></div>
+      </div>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div class="board" id="board"></div>
+      <div id="fxLayer"></div>
+      <div id="banner"></div>
+    </div>
+
+    <div class="effects" id="effects"></div>
+    <div class="powers" id="powers"></div>
+
+    <div class="overlay hidden" id="countdown"><div id="countNum">3</div></div>
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="card">
+        <h2>⏸ Pause</h2>
+        <button class="btn primary" id="btnResume">▶ Lanjut</button>
+        <button class="btn" id="btnRestart">🔄 Ulangi Kasus</button>
+        <button class="btn" id="btnQuit">🏠 Menu Utama</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEVEL RESULT ===== -->
+  <section id="screen-result" class="screen">
+    <div class="card wide result">
+      <div class="case-tag" id="resCase"></div>
+      <h2 id="resTitle"></h2>
+      <p class="muted" id="resSub"></p>
+      <div class="stars" id="resStars"></div>
+      <div class="big-score" id="resScore">0</div>
+      <div class="stats" id="resStats"></div>
+      <div id="resButtons"></div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL RESULT ===== -->
+  <section id="screen-final" class="screen">
+    <div class="card wide final">
+      <h2>🕵️ Laporan Akhir Detektif</h2>
+      <div class="rank-badge" id="finalBadge"></div>
+      <div class="rank-title" id="finalRank"></div>
+      <p class="muted">Total skor investigasi</p>
+      <div class="big-score" id="finalScore">0</div>
+      <p class="muted" id="finalHigh"></p>
+      <div class="ranks" id="finalRanks"></div>
+      <p class="muted" id="finalColl"></p>
+      <button class="btn primary" id="btnAgain">🔄 Main Lagi</button>
+      <button class="btn" id="btnFinalEncy">📖 Lihat Koleksi Monster</button>
+      <button class="btn" id="btnFinalMenu">🏠 Menu Utama</button>
+    </div>
+  </section>
+
+</div>
+
+<div id="hammer">🔨</div>
+<div id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
