@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#120a2a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Whack-a-Mole: Monster Detective</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +59,7 @@
         <li><b>Klik / tap lubang</b> saat monster target muncul.</li>
         <li>Salah pukul monster baik = <b class="bad">-5 poin</b> dan combo hangus. <b>5 kesalahan</b> = kasus gagal.</li>
         <li>Tangkap berturut-turut untuk <b class="gold">COMBO</b>: x3 = +10, x5 = +25, x10 = +50.</li>
-        <li>Pukul gelembung item untuk menyimpan <b>power-up</b>, lalu pakai dengan tombol atau tombol keyboard <kbd>1</kbd>–<kbd>4</kbd>.</li>
+        <li>Pukul gelembung item untuk menyimpan <b>power-up</b>, lalu tap tombolnya di bawah papan<span class="kb-only"> (atau keyboard <kbd>1</kbd>–<kbd>4</kbd>)</span>.</li>
         <li>Capai <b>skor minimal</b> untuk membuka kasus berikutnya, lalu kalahkan Boss!</li>
       </ol>
       <div class="power-help">
@@ -65,7 +68,7 @@
         <div>✨ <b>Double Score</b><br><small>Skor x2 (5 dtk)</small></div>
         <div>🛡️ <b>Shield</b><br><small>Lindungi dari 1 kesalahan</small></div>
       </div>
-      <p class="muted">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> power-up · <kbd>P</kbd>/<kbd>Esc</kbd> pause</p>
+      <p class="muted kb-only">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> power-up · <kbd>P</kbd>/<kbd>Esc</kbd> pause</p>
       <button class="btn" data-back>⬅ Kembali</button>
     </div>
   </section>
@@ -114,7 +117,10 @@
       <div id="banner"></div>
     </div>
 
-    <div class="effects" id="effects"></div>
+    <div class="status" id="status">
+      <div class="effects" id="effects"></div>
+      <div id="toast"></div>
+    </div>
     <div class="powers" id="powers"></div>
 
     <div class="overlay hidden" id="countdown"><div id="countNum">3</div></div>
@@ -161,7 +167,6 @@
 </div>
 
 <div id="hammer">🔨</div>
-<div id="toast"></div>
 
 <script src="game.js"></script>
 </body>

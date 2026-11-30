@@ -68,15 +68,14 @@ Game otomatis berhenti (pause) jika pemain pindah tab.
 
 | Monster | Tindakan | Efek | Penjelasan |
 |---|---|---|---|
-| **Red Rascal** | TANGKAP | +10 | Monster merah jahat pembuat onar. |
+| **Red Rascal** | TANGKAP | +10 | Monster merah bertanduk, pembuat onar. |
 | **Blue Ghost** | JANGAN PUKUL | −5, dihitung kesalahan | Hantu baik penjaga lab. |
 | **Green Slime** | ABAIKAN | −2, combo putus | Lendir netral yang cuma numpang lewat. Tidak dihitung kesalahan. |
 | **Golden Goblin** | BONUS | +25 | Monster langka bermahkota yang munculnya sangat singkat. |
 | **Speedy Zap** | CEPAT! | +15 | Monster merah bertanda petir. Hanya muncul sekitar 0,6 detik. |
 | **Sleepy Snore** | TUNGGU BANGUN | +12 setelah bangun | Pura-pura tidur, lalu bangun setelah 1 detik dan menjadi target. Jika dipukul saat masih tidur: −2. |
-| **Innocent Red** | JANGAN PUKUL | −5, dihitung kesalahan | Mirip pelaku tetapi **tidak bertanduk**. Muncul di Kasus #003. |
 | **Mimic** | TUNGGU "?" | +15 jika aslinya pelaku | Penyamar bertanda "?" yang bergoyang. Wujud aslinya terlihat setelah 0,75 detik dan bisa berupa pelaku atau Blue Ghost. |
-| **Twin Trouble** | CARI TANDUK | +12 untuk yang benar | Muncul berdua dengan pita TWIN. Hanya yang bertanduk pelakunya. |
+| **Twin Trouble** | CARI TANDUK | +12 untuk yang benar, −5 untuk yang salah | Monster **oranye** yang muncul berdua dengan pita TWIN. Hanya yang bertanduk pelakunya. |
 | **Mata Merah** (Boss) | PUKUL! | +15, HP boss −1 | Titik lemah Dr. Mastermind. |
 | **Tanduk Beracun** (Boss) | HINDARI | −8, dihitung kesalahan | Tanduk beracun Dr. Mastermind. |
 | **Dr. Mastermind** | BOSS | — | Dalang semua kekacauan di lab. |
@@ -116,14 +115,14 @@ Power-up muncul sebagai gelembung item di lubang. Pukul gelembungnya untuk menyi
 |---|---|---|---|---|---|---|---|
 | #001 | Rookie Detective | Easy | 4 (2×2) | 45 dtk | Skor ≥ 180 | 320 / 450 | Red, Blue |
 | #002 | Monster Hunter | Medium | 6 (3×2) | 40 dtk | Skor ≥ 280 | 420 / 540 | Red, Blue, Slime, Gold, Speedy, Sleepy |
-| #003 | The Mastermind | Hard | 9 (3×3) | 35 dtk | Skor ≥ 300 | 430 / 550 | Semua di atas + Innocent Red, Mimic, Twin. Target hanya **merah bertanduk** |
+| #003 | The Mastermind | Hard | 9 (3×3) | 35 dtk | Skor ≥ 300 | 430 / 550 | Semua di atas + Mimic, Twin Trouble. Twin asli = **bertanduk** |
 | #004 | Boss: Dr. Mastermind | Boss | 9 (3×3) | 40 dtk | Kalahkan boss (HP 24) | aturan Boss | Mata Merah, Tanduk Beracun, Blue Ghost |
 
 **Cerita singkat:**
 
 - **#001 Rookie Detective:** Alarm lab berbunyi. Beberapa Red Monster kabur ke taman belakang, sementara Blue Ghost sedang berpatroli di sana.
 - **#002 Monster Hunter:** Monster makin banyak dan makin gesit. Muncul Golden Goblin yang langka, Green Slime, dan Sleepy Snore yang pura-pura tidur.
-- **#003 The Mastermind:** Menurut saksi, pelakunya merah dan bertanduk. Red tanpa tanduk adalah warga biasa. Waspadai Mimic dan si kembar.
+- **#003 The Mastermind:** Kaki tangan Dr. Mastermind ikut beraksi. Twin Trouble muncul berdua, tetapi hanya yang bertanduk yang bersalah. Mimic juga menyamar.
 - **#004 Boss:** Semua jejak mengarah ke Dr. Mastermind, yang mengintip dari semua lubang. Saat HP-nya tinggal setengah, ia **MURKA**: monster muncul 28% lebih sering dan menghilang 20% lebih cepat.
 
 Kasus berikutnya baru terbuka setelah kasus sebelumnya diselesaikan.
@@ -144,7 +143,7 @@ Setelah Boss dikalahkan (atau ketika pemain memilih "Akhiri & Lihat Rank"), skor
 - **Penyimpanan otomatis (LocalStorage):** kasus yang sudah terbuka, skor terbaik per kasus, *high score*, koleksi ensiklopedia, dan pengaturan suara tetap tersimpan meskipun browser ditutup.
 - **Tombol suara ON/OFF** di menu utama.
 - **Efek visual:** hitung mundur 3-2-1-GO, teks skor melayang, partikel, layar bergetar saat salah pukul, banner combo, kursor palu, dan bar HP boss.
-- **Responsif:** bisa dimainkan di desktop maupun perangkat sentuh.
+- **Mobile-friendly:** ukuran papan dihitung otomatis dari ruang layar yang tersisa (portrait maupun landscape), jadi HUD, papan, dan tombol power-up tidak pernah saling tumpang tindih. Petunjuk keyboard disembunyikan di layar sentuh, dan notifikasi tampil di baris status sendiri.
 
 ---
 
@@ -174,9 +173,9 @@ Kesulitan level diukur dengan **simulasi Monte Carlo**. Setiap level dimainkan 3
 
 | Profil | Waktu reaksi | Jeda antar-pukulan | Peluang tertipu jebakan |
 |---|---|---|---|
-| Anak/Casual | ±0,80 dtk | 0,35 dtk | Tinggi (mis. Innocent Red 30%) |
-| Rata-rata | ±0,58 dtk | 0,26 dtk | Sedang (mis. Innocent Red 16%) |
-| Jago | ±0,42 dtk | 0,20 dtk | Rendah (mis. Innocent Red 5%) |
+| Anak/Casual | ±0,80 dtk | 0,35 dtk | Tinggi (mis. Twin palsu 30%) |
+| Rata-rata | ±0,58 dtk | 0,26 dtk | Sedang (mis. Twin palsu 16%) |
+| Jago | ±0,42 dtk | 0,20 dtk | Rendah (mis. Twin palsu 5%) |
 
 **Hasil sebelum perubahan:**
 

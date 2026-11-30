@@ -80,7 +80,7 @@ const Sound = {
 /* =========================================================
    MONSTER ART (SVG dibuat dari kode)
    ========================================================= */
-const COL = { red: '#ff4d6d', blue: '#62c9ff', green: '#86e36b', gold: '#ffcc33' };
+const COL = { red: '#ff4d6d', blue: '#62c9ff', green: '#86e36b', gold: '#ffcc33', orange: '#ff9f43' };
 
 function monsterSVG(o) {
   if (o.part === 'eye') return bossEyeSVG();
@@ -160,24 +160,25 @@ const LOOK = {
 };
 
 const INFO = {
-  red:    { name: 'Red Rascal',     act: 'TANGKAP',       cls: 'good', desc: 'Monster jahat pembuat onar yang kabur dari lab.', abil: '+10 poin tiap tangkapan.' },
+  red:    { name: 'Red Rascal',     act: 'TANGKAP',       cls: 'good', desc: 'Monster merah bertanduk, pembuat onar yang kabur dari lab.', abil: '+10 poin tiap tangkapan.' },
   blue:   { name: 'Blue Ghost',     act: 'JANGAN PUKUL',  cls: 'bad',  desc: 'Hantu baik penjaga lab yang ikut membantu mencari monster.', abil: 'Salah pukul: -5 poin, combo hangus.' },
   slime:  { name: 'Green Slime',    act: 'ABAIKAN',       cls: 'meh',  desc: 'Lendir netral yang cuma numpang lewat.', abil: 'Dipukul: -2 poin, combo hangus.' },
   gold:   { name: 'Golden Goblin',  act: 'BONUS +25',     cls: 'gold', desc: 'Monster langka bermahkota. Munculnya sebentar sekali!', abil: '+25 poin.' },
   speed:  { name: 'Speedy Zap',     act: 'CEPAT!',        cls: 'good', desc: 'Monster kilat yang cuma muncul sekejap.', abil: '+15 poin, butuh refleks.' },
   sleepy: { name: 'Sleepy Snore',   act: 'TUNGGU BANGUN', cls: 'meh',  desc: 'Pura-pura tidur, lalu bangun jadi jahat.', abil: 'Pukul setelah bangun: +12 poin.' },
-  decoy:  { name: 'Innocent Red',   act: 'JANGAN PUKUL',  cls: 'bad',  desc: 'Mirip pelaku, tapi TIDAK bertanduk. Ia warga lab biasa.', abil: 'Salah pukul: -5 poin.' },
   mimic:  { name: 'Mimic',          act: 'TUNGGU "?"',    cls: 'meh',  desc: 'Penyamar ulung. Tubuhnya bergoyang dan ada tanda "?". Tunggu wujud aslinya.', abil: 'Kalau aslinya pelaku: +15 poin.' },
-  twin:   { name: 'Twin Trouble',   act: 'CARI TANDUK',   cls: 'good', desc: 'Muncul berdua dengan pita TWIN. Hanya yang bertanduk pelakunya.', abil: '+12 poin untuk yang benar.' },
+  twin:   { name: 'Twin Trouble',   act: 'CARI TANDUK',   cls: 'good', desc: 'Monster oranye yang muncul berdua dengan pita TWIN. Hanya yang bertanduk pelakunya.', abil: '+12 poin untuk yang benar.' },
   eye:    { name: 'Mata Merah',     act: 'PUKUL!',        cls: 'good', desc: 'Titik lemah Dr. Mastermind.', abil: '+15 poin, HP boss -1.' },
   horn:   { name: 'Tanduk Beracun', act: 'HINDARI',       cls: 'bad',  desc: 'Tanduk Dr. Mastermind yang beracun.', abil: 'Dipukul: -8 poin.' },
   boss:   { name: 'Dr. Mastermind', act: 'BOSS',          cls: 'bad',  desc: 'Monster raksasa, dalang semua kekacauan di lab.', abil: 'Kalahkan dengan memukul matanya.' }
 };
-const ENCY = ['red', 'blue', 'slime', 'gold', 'speed', 'sleepy', 'decoy', 'mimic', 'twin', 'boss'];
+const ENCY = ['red', 'blue', 'slime', 'gold', 'speed', 'sleepy', 'mimic', 'twin', 'boss'];
 
+// Red Rascal SELALU bertanduk, supaya tidak ada monster lain yang tampak sama.
 const HORNED = { ...LOOK.red, horns: true };
+const TWIN_LOOK = { color: 'orange', shape: 'blob', eyes: 2, mood: 'evil', horns: true };
 
-function lookFor(type, tl = LOOK.red) {
+function lookFor(type, tl = HORNED) {
   switch (type) {
     case 'red': return tl;
     case 'blue': return LOOK.blue;
@@ -185,13 +186,17 @@ function lookFor(type, tl = LOOK.red) {
     case 'gold': return LOOK.gold;
     case 'speed': return { ...tl, bolt: true };
     case 'sleepy': return { ...tl, mood: 'sleep' };
-    case 'decoy': return { ...LOOK.red, horns: false };
     case 'mimic': return tl;
-    case 'twin': return HORNED;
+    case 'twin': return TWIN_LOOK;
     case 'eye': case 'boss': return { part: 'eye' };
     case 'horn': return { part: 'horn' };
   }
-  return LOOK.red;
+  return HORNED;
+}
+// Gambar monster untuk legenda & ensiklopedia (Mimic diberi tanda "?" agar beda).
+function artFor(type, tl) {
+  const svg = monsterSVG(lookFor(type, tl));
+  return type === 'mimic' ? svg + '<span class="badge q">?</span>' : svg;
 }
 
 /* ---------- Power-up ---------- */
@@ -210,7 +215,7 @@ const LEVELS = [
     id: 1, code: 'CASE #001', name: 'Rookie Detective', diff: 'Easy',
     holes: 4, cols: 2, time: 45, interval: .95, life: 1.6, goal: 180, stars: [320, 450], power: .06,
     pool: { red: 65, blue: 35 },
-    targetLook: LOOK.red,
+    targetLook: HORNED,
     story: 'Alarm lab berbunyi! Beberapa Red Monster kabur dan bersembunyi di lubang taman belakang. Hati-hati, Blue Ghost penjaga lab juga sedang patroli di sana.',
     mission: 'Find the Red Monster! Hindari Blue Ghost.',
     legend: ['red', 'blue'],
@@ -220,7 +225,7 @@ const LEVELS = [
     id: 2, code: 'CASE #002', name: 'Monster Hunter', diff: 'Medium',
     holes: 6, cols: 3, time: 40, interval: .74, life: 1.22, goal: 280, stars: [420, 540], power: .08,
     pool: { red: 38, blue: 22, slime: 14, gold: 5, speed: 12, sleepy: 9 },
-    targetLook: LOOK.red,
+    targetLook: HORNED,
     story: 'Monster makin banyak dan makin gesit. Ada Golden Goblin langka, Green Slime yang cuma numpang lewat, dan Sleepy Snore yang pura-pura tidur.',
     mission: 'Tangkap semua monster merah, termasuk yang super cepat!',
     legend: ['red', 'speed', 'sleepy', 'gold', 'blue', 'slime'],
@@ -229,13 +234,13 @@ const LEVELS = [
   {
     id: 3, code: 'CASE #003', name: 'The Mastermind', diff: 'Hard',
     holes: 9, cols: 3, time: 35, interval: .64, life: 1.08, goal: 300, stars: [430, 550], power: .09,
-    pool: { red: 26, decoy: 12, blue: 12, slime: 7, gold: 4, speed: 8, sleepy: 7, mimic: 12, twin: 12 },
+    pool: { red: 26, blue: 20, slime: 7, gold: 4, speed: 8, sleepy: 7, mimic: 14, twin: 14 },
     targetLook: HORNED,
-    story: 'Laporan saksi: pelakunya MERAH dan BERTANDUK. Red tanpa tanduk itu warga biasa. Waspadai Mimic yang menyamar dan si kembar yang saling menutupi.',
-    mission: 'Tangkap hanya monster merah yang BERTANDUK!',
-    clue: '🔎 Petunjuk: pelaku = MERAH + BERTANDUK',
-    legend: ['red', 'decoy', 'twin', 'mimic', 'speed', 'sleepy', 'gold', 'blue', 'slime'],
-    chips: [['red', 'TANGKAP', 'good'], ['decoy', 'LINDUNGI', 'bad'], ['blue', 'LINDUNGI', 'bad'], ['slime', 'ABAIKAN', 'meh']]
+    story: 'Kaki tangan Dr. Mastermind ikut beraksi! Twin Trouble muncul berdua, tapi hanya satu yang bertanduk dan bersalah. Mimic juga menyamar, tunggu wujud aslinya.',
+    mission: 'Tangkap Red Rascal & Twin yang BERTANDUK!',
+    clue: '🔎 Twin asli = BERTANDUK',
+    legend: ['red', 'twin', 'mimic', 'speed', 'sleepy', 'gold', 'blue', 'slime'],
+    chips: [['red', 'TANGKAP', 'good'], ['twin', 'CARI TANDUK', 'good'], ['blue', 'LINDUNGI', 'bad'], ['slime', 'ABAIKAN', 'meh']]
   },
   {
     id: 4, code: 'CASE #004', name: 'Boss: Dr. Mastermind', diff: 'Boss',
@@ -302,8 +307,8 @@ function renderLevels() {
     const best = save.best[L.id];
     const el = document.createElement('div');
     el.className = 'level-item' + (locked ? ' locked' : '');
-    const icon = L.boss ? bossEyeSVG() : monsterSVG(i === 0 ? LOOK.red : i === 1 ? { ...LOOK.red, bolt: true } : HORNED);
-    el.innerHTML = `<div class="lv-icon">${locked ? '<div style="font-size:40px;line-height:58px;text-align:center">🔒</div>' : icon}</div>
+    const icon = L.boss ? bossEyeSVG() : monsterSVG(i === 0 ? HORNED : i === 1 ? { ...HORNED, bolt: true } : TWIN_LOOK);
+    el.innerHTML = `<div class="lv-icon">${locked ? '<div class="lock">🔒</div>' : icon}</div>
       <div class="lv-main"><small>${L.code}</small><b>${L.name}</b><span class="diff ${L.diff}">${L.diff}</span></div>
       <div class="lv-best">${locked ? (i > 0 ? 'Selesaikan<br>' + LEVELS[i - 1].code : '') : best ? '🏆 ' + best : (L.boss ? 'Kalahkan boss' : 'Min. ' + L.goal)}</div>`;
     if (!locked) el.onclick = () => { Sound.init(); runTotal = 0; openBrief(i, 'levels'); };
@@ -323,9 +328,7 @@ function renderEncy() {
     const inf = INFO[t];
     const c = document.createElement('div');
     c.className = 'ency-card' + (seen ? '' : ' locked');
-    let art = monsterSVG(lookFor(t));
-    if (t === 'mimic') art = monsterSVG(LOOK.blue);
-    c.innerHTML = `<div class="es">${art}</div>
+    c.innerHTML = `<div class="es">${artFor(t)}</div>
       <b>${seen ? inf.name : '???'}</b>
       <p>${seen ? inf.desc : 'Belum ditemukan. Terus selidiki kasus!'}</p>
       ${seen ? `<p><span class="tag ${inf.cls}">${inf.act}</span> ${inf.abil}</p><div class="caught">Ditangkap: ${save.caught[t] || 0}x</div>` : ''}`;
@@ -338,9 +341,7 @@ function renderEncy() {
 function legendHTML(types, tl) {
   return types.map(t => {
     const inf = INFO[t];
-    let art = monsterSVG(lookFor(t, tl));
-    if (t === 'mimic') art = monsterSVG(LOOK.blue) ;
-    return `<div class="legend-item"><div class="lg-svg">${art}</div><b>${inf.name}</b><span class="tag ${inf.cls}">${inf.act}</span></div>`;
+    return `<div class="legend-item"><div class="lg-svg">${artFor(t, tl)}</div><b>${inf.name}</b><span class="tag ${inf.cls}">${inf.act}</span></div>`;
   }).join('');
 }
 
@@ -369,7 +370,6 @@ function buildBoard(L) {
   board.innerHTML = '';
   board.className = 'board c' + L.cols + (L.boss ? ' boss' : '');
   board.style.setProperty('--cols', L.cols);
-  board.style.setProperty('--ratio', L.cols / Math.ceil(L.holes / L.cols));
   G.holes = [];
   for (let i = 0; i < L.holes; i++) {
     const h = document.createElement('div');
@@ -380,6 +380,27 @@ function buildBoard(L) {
     G.holes.push({ el: h, mon: h.querySelector('.mon'), m: null, cool: 0 });
   }
 }
+
+/* Ukur ruang yang benar-benar tersisa, lalu hitung ukuran lubang
+   supaya papan selalu muat (tidak menabrak HUD / tombol power-up). */
+function fitBoard() {
+  const L = G.lvl;
+  if (!L || !$('#screen-game').classList.contains('active')) return;
+  const wrap = $('#boardWrap');
+  const aw = wrap.clientWidth, ah = wrap.clientHeight;
+  if (!aw || !ah) return;
+  const cols = L.cols, rows = Math.ceil(L.holes / cols);
+  // lebar papan  = cell * (cols + gap*(cols-1) + padX*2)
+  // tinggi papan = cell * (rows + gap*(rows-1) + padTop + padBot) + bayangan
+  const GAP = .12, PADX = .15, PADT = .26, PADB = .14, SHADOW = 12;
+  const kw = cols + GAP * (cols - 1) + PADX * 2;
+  const kh = rows + GAP * (rows - 1) + PADT + PADB;
+  const cell = Math.max(40, Math.floor(Math.min(aw / kw, (ah - SHADOW) / kh, 150)));
+  $('#board').style.setProperty('--cell', cell + 'px');
+}
+if (window.ResizeObserver) new ResizeObserver(fitBoard).observe($('#boardWrap'));
+window.addEventListener('resize', fitBoard);
+window.addEventListener('orientationchange', () => setTimeout(fitBoard, 250));
 
 function buildMission(L) {
   let html = L.chips.map(([t, label, cls]) =>
@@ -414,8 +435,11 @@ function startLevel(idx) {
   $('#pauseOverlay').classList.add('hidden');
   $('#banner').className = '';
   $('#fxLayer').innerHTML = '';
+  $('#toast').classList.remove('show');
+  $('#status').classList.remove('notice');
   updatePowers(); updateHUD(true); updateFx();
   show('game');
+  fitBoard();
   runCountdown();
 }
 
@@ -546,7 +570,7 @@ function spawn() {
 
 function makeTwin(real) {
   const life = G.lvl.life + .45;
-  return { type: 'twin', role: real ? 'target' : 'protect', look: { ...LOOK.red, horns: real }, life, pts: 12, twin: true };
+  return { type: 'twin', role: real ? 'target' : 'protect', look: { ...TWIN_LOOK, horns: real }, life, pts: 12, twin: true };
 }
 
 function makeMonster(kind) {
@@ -554,7 +578,6 @@ function makeMonster(kind) {
   const life = L.life * (G.enraged ? .8 : 1);
   switch (kind) {
     case 'red':    return { type: 'red', role: 'target', look: { ...tl }, life, pts: 10 };
-    case 'decoy':  return { type: 'decoy', role: 'protect', look: { ...LOOK.red, horns: false }, life };
     case 'blue':   return { type: 'blue', role: 'protect', look: { ...LOOK.blue }, life: life * 1.1 };
     case 'slime':  return { type: 'slime', role: 'neutral', look: { ...LOOK.slime }, life: life * 1.1 };
     case 'gold':   return { type: 'gold', role: 'gold', look: { ...LOOK.gold }, life: Math.max(.7, life * .7), pts: 25 };
@@ -691,8 +714,8 @@ function resolveHit(i, m, pos) {
 }
 
 const WRONG_MSG = {
-  blue: 'Itu monster baik!', decoy: 'Tidak bertanduk = tidak bersalah!', mimic: 'Ketipu Mimic!',
-  twin: 'Kembaran yang salah!', horn: 'Tanduk beracun!'
+  blue: 'Itu monster baik!', mimic: 'Ketipu Mimic!',
+  twin: 'Twin tanpa tanduk!', horn: 'Tanduk beracun!'
 };
 
 function mistake(i, m, pos, pen) {
@@ -815,9 +838,13 @@ function floatText(pos, text, cls) {
   const d = document.createElement('div');
   d.className = 'float ' + cls;
   d.textContent = text;
+  const wrap = $('#boardWrap');
+  d.style.top = Math.max(16, Math.min(wrap.clientHeight - 16, pos.y)) + 'px';
   d.style.left = pos.x + 'px';
-  d.style.top = pos.y + 'px';
   $('#fxLayer').appendChild(d);
+  // geser agar teks tidak keluar dari tepi kiri/kanan layar
+  const half = d.offsetWidth / 2 + 6, w = wrap.clientWidth;
+  d.style.left = (half * 2 >= w ? w / 2 : Math.max(half, Math.min(w - half, pos.x))) + 'px';
   setTimeout(() => d.remove(), 950);
 }
 
@@ -855,11 +882,14 @@ function shake() {
 
 let toastT;
 function toast(msg) {
-  const t = $('#toast');
+  // Toast tampil di baris status (di atas tombol power-up), menggantikan
+  // chip efek sementara, jadi tidak pernah menutupi elemen lain.
+  const t = $('#toast'), row = $('#status');
   t.textContent = msg;
   t.classList.add('show');
+  row.classList.add('notice');
   clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove('show'), 1800);
+  toastT = setTimeout(() => { t.classList.remove('show'); row.classList.remove('notice'); }, 1800);
 }
 
 /* ---------- Koleksi ---------- */
@@ -981,6 +1011,8 @@ function setPause(p) {
 
 const hammer = $('#hammer');
 window.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  hammer.classList.add('moved');
   hammer.style.left = e.clientX + 'px';
   hammer.style.top = e.clientY + 'px';
 });
