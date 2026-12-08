@@ -1,173 +1,342 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#120a2a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Whack-a-Mole: Monster Detective</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div id="app">
+  <div id="stageExtender" aria-hidden="true"></div>
+  <div id="app">
 
-  <!-- ===== MAIN MENU ===== -->
-  <section id="screen-menu" class="screen active">
-    <div class="card menu-card">
-      <div class="logo-monster" id="logoMonster"></div>
-      <h1>Whack-a-Mole<span>Monster Detective</span></h1>
-      <p class="tagline">Monster kabur dari lab rahasia! Tangkap yang jahat, lindungi yang baik.</p>
-      <button class="btn primary" id="btnPlay">▶ Mulai Kasus</button>
-      <button class="btn" id="btnLevels">🗂️ Pilih Kasus</button>
-      <button class="btn" id="btnEncy">📖 Monster Encyclopedia</button>
-      <button class="btn" id="btnHow">❓ Cara Bermain</button>
-      <div class="menu-foot">
-        <span>🏆 High score: <b id="menuHigh">0</b></span>
-        <button class="link" id="btnMute">🔊 Suara: ON</button>
+    <!-- ===== MAIN MENU ===== -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-scenery" aria-hidden="true">
+        <div class="moon"></div>
+        <svg class="lab-silhouette" viewBox="0 0 1600 180" preserveAspectRatio="xMidYMax slice">
+          <path d="M0 180 L0 124 L36 124 L62 96 L88 124 L118 124 L118 106 L146 84 L174 106 L174 124 L210 124 L210 92 L262 92 L262 124 L298 124 L326 98 L354 124 L388 124 L388 76 L418 76 L418 54 L440 54 L440 76 L478 76 L478 124 L520 124 L544 100 L568 124 L605 124 L605 90 L645 90 L645 124 L685 124 L715 92 L745 124 L790 124 L790 80 L832 80 L832 58 L856 58 L856 80 L892 80 L892 124 L930 124 L956 96 L982 124 L1022 124 L1022 86 L1076 86 L1076 124 L1115 124 L1140 94 L1165 124 L1205 124 L1205 74 L1248 74 L1248 124 L1288 124 L1316 96 L1344 124 L1382 124 L1382 88 L1432 88 L1432 124 L1470 124 L1500 94 L1530 124 L1565 124 L1565 102 L1600 102 L1600 180 Z" fill="#0d1729"/>
+          <!-- Jendela rumah & lab -->
+          <rect x="54" y="128" width="14" height="14" rx="2" fill="#ffd23f" opacity=".55"/>
+          <rect x="139" y="114" width="12" height="14" rx="2" fill="#ffd23f" opacity=".5"/>
+          <rect x="224" y="106" width="12" height="16" rx="2" fill="#62c9ff" opacity=".45"/>
+          <rect x="242" y="106" width="12" height="16" rx="2" fill="#62c9ff" opacity=".45"/>
+          <rect x="319" y="122" width="14" height="14" rx="2" fill="#ffd23f" opacity=".55"/>
+          <rect x="404" y="90" width="14" height="18" rx="2" fill="#62c9ff" opacity=".5"/>
+          <rect x="426" y="90" width="14" height="18" rx="2" fill="#62c9ff" opacity=".5"/>
+          <rect x="450" y="90" width="14" height="18" rx="2" fill="#ffd23f" opacity=".45"/>
+          <rect x="538" y="122" width="12" height="14" rx="2" fill="#ff9f43" opacity=".5"/>
+          <rect x="618" y="104" width="14" height="14" rx="2" fill="#ffd23f" opacity=".55"/>
+          <rect x="708" y="118" width="14" height="14" rx="2" fill="#ffd23f" opacity=".5"/>
+          <rect x="806" y="94" width="14" height="16" rx="2" fill="#62c9ff" opacity=".5"/>
+          <rect x="828" y="94" width="14" height="16" rx="2" fill="#ffd23f" opacity=".45"/>
+          <rect x="854" y="94" width="14" height="16" rx="2" fill="#62c9ff" opacity=".45"/>
+          <rect x="949" y="118" width="14" height="14" rx="2" fill="#ffd23f" opacity=".55"/>
+          <rect x="1036" y="100" width="14" height="16" rx="2" fill="#ff4d6d" opacity=".45"/>
+          <rect x="1056" y="100" width="14" height="16" rx="2" fill="#ffd23f" opacity=".5"/>
+          <rect x="1134" y="118" width="12" height="14" rx="2" fill="#ffd23f" opacity=".55"/>
+          <rect x="1220" y="88" width="14" height="18" rx="2" fill="#62c9ff" opacity=".5"/>
+          <rect x="1309" y="118" width="14" height="14" rx="2" fill="#ffd23f" opacity=".5"/>
+          <rect x="1398" y="102" width="14" height="16" rx="2" fill="#ff9f43" opacity=".5"/>
+          <rect x="1493" y="118" width="14" height="14" rx="2" fill="#ffd23f" opacity=".55"/>
+        </svg>
+        <div class="menu-grass"></div>
+        <div class="menu-holes" id="menuHoles"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- ===== LEVEL SELECT ===== -->
-  <section id="screen-levels" class="screen">
-    <div class="card wide">
-      <h2>🗂️ Daftar Kasus</h2>
-      <div id="levelList" class="level-list"></div>
-      <button class="btn" data-back>⬅ Kembali</button>
-    </div>
-  </section>
-
-  <!-- ===== ENCYCLOPEDIA ===== -->
-  <section id="screen-ency" class="screen">
-    <div class="card wide">
-      <h2>📖 Monster Encyclopedia</h2>
-      <p class="muted" id="encyProgress"></p>
-      <div id="encyGrid" class="ency-grid"></div>
-      <button class="btn" data-back>⬅ Kembali</button>
-    </div>
-  </section>
-
-  <!-- ===== HOW TO PLAY ===== -->
-  <section id="screen-how" class="screen">
-    <div class="card wide how">
-      <h2>❓ Cara Bermain</h2>
-      <ol>
-        <li><b>Baca misi dulu.</b> Tiap kasus punya target berbeda. Jangan asal pukul!</li>
-        <li><b>Klik / tap lubang</b> saat monster target muncul.</li>
-        <li>Salah pukul monster baik = <b class="bad">-5 poin</b> dan combo hangus. <b>5 kesalahan</b> = kasus gagal.</li>
-        <li>Tangkap berturut-turut untuk <b class="gold">COMBO</b>: x3 = +10, x5 = +25, x10 = +50.</li>
-        <li>Pukul gelembung item untuk menyimpan <b>power-up</b>, lalu tap tombolnya di bawah papan<span class="kb-only"> (atau keyboard <kbd>1</kbd>–<kbd>4</kbd>)</span>.</li>
-        <li>Capai <b>skor minimal</b> untuk membuka kasus berikutnya, lalu kalahkan Boss!</li>
-      </ol>
-      <div class="power-help">
-        <div>🔍 <b>Kaca Pembesar</b><br><small>Tunjukkan identitas asli monster (5 dtk)</small></div>
-        <div>❄️ <b>Time Freeze</b><br><small>Hentikan waktu (3 dtk)</small></div>
-        <div>✨ <b>Double Score</b><br><small>Skor x2 (5 dtk)</small></div>
-        <div>🛡️ <b>Shield</b><br><small>Lindungi dari 1 kesalahan</small></div>
+      <div class="menu-topbar">
+        <div class="hud-badges">
+          <div class="hud-badge">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M6 4h12v4a6 6 0 0 1-12 0V4z" fill="#ffd23f" stroke="#3a1d00" stroke-width="2"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><path d="M12 14v4M8 20h8" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <div><small>HIGH SCORE</small><b id="menuHigh">0</b></div>
+          </div>
+          <div class="hud-badge">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.9z" fill="#62c9ff" stroke="#0c2847" stroke-width="2" stroke-linejoin="round"/></svg>
+            <div><small>BEST WAVE</small><b id="menuBestWave">0</b></div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="arcade-ico" id="btnDaily" title="Misi Harian" aria-label="Misi Harian">
+            <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="#62c9ff" stroke="#0c2847" stroke-width="2"/><path d="M8 3v4M16 3v4M4 10h16" stroke="#0c2847" stroke-width="2" stroke-linecap="round"/><path d="M8.5 14.5l2 2 4.5-4.5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="arcade-ico" id="btnAch" title="Lencana" aria-label="Lencana">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5" fill="#ffd23f" stroke="#3a1d00" stroke-width="2"/><path d="M9 14.2L7.5 21l4.5-2.2L16.5 21 15 14.2" fill="#ff5470" stroke="#3a1d00" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.8l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" fill="#fff"/></svg>
+          </button>
+          <button class="arcade-ico" id="btnEncy" title="Encyclopedia" aria-label="Monster Encyclopedia">
+            <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z" fill="#ffdf7a" stroke="#2c1704" stroke-width="2" stroke-linejoin="round"/><path d="M5 17h14" stroke="#2c1704" stroke-width="2"/></svg>
+          </button>
+          <button class="arcade-ico" id="btnHow" title="Cara Bermain" aria-label="Cara Bermain">
+            <svg viewBox="0 0 24 24"><path d="M9.5 9a2.8 2.8 0 0 1 5.3 1.1c0 1.9-2.8 2.4-2.8 4.2" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="18.2" r="1.6" fill="#fff"/></svg>
+          </button>
+          <button class="arcade-ico" id="btnMute" title="Suara" aria-label="Suara"></button>
+        </div>
       </div>
-      <p class="muted kb-only">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> power-up · <kbd>P</kbd>/<kbd>Esc</kbd> pause</p>
-      <button class="btn" data-back>⬅ Kembali</button>
-    </div>
-  </section>
 
-  <!-- ===== BRIEFING ===== -->
-  <section id="screen-brief" class="screen">
-    <div class="card wide brief">
-      <div class="case-tag" id="briefCase">CASE #001</div>
-      <div class="diff" id="briefDiff">Easy</div>
-      <h2 id="briefTitle">Rookie Detective</h2>
-      <p class="story" id="briefStory"></p>
-      <div class="mission-box">
-        <small>ACTIVE MISSION</small>
-        <b id="briefMission"></b>
+      <div class="menu-center">
+        <div class="game-logo">
+          <div class="logo-monster" id="logoMonster"></div>
+          <h1>Whack-a-Mole<span>MONSTER DETECTIVE</span></h1>
+        </div>
+        <p class="tagline">Tangkap monster jahat, lindungi yang baik!</p>
+        <div class="menu-actions">
+          <button class="arcade-btn primary" id="btnPlay">
+            <svg viewBox="0 0 24 24" class="btn-ico"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="#3a1d00" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>MULAI PATROLI</span>
+          </button>
+        </div>
       </div>
-      <div id="briefLegend" class="legend"></div>
-      <p class="goal" id="briefGoal"></p>
-      <button class="btn primary" id="btnStart">🔎 Mulai Investigasi</button>
-      <button class="btn" data-back>⬅ Kembali</button>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== GAMEPLAY ===== -->
-  <section id="screen-game" class="screen">
-    <div class="hud">
-      <div class="hud-box" id="boxScore"><small>SKOR</small><b id="hudScore">0</b></div>
-      <div class="hud-box timer" id="boxTime"><small>WAKTU</small><b id="hudTime">0</b><div class="tbar"><i id="hudTimeBar"></i></div></div>
-      <div class="hud-box" id="boxCombo"><small>COMBO</small><b id="hudCombo">0</b></div>
-      <div class="hud-box"><small>SALAH</small><div id="hudMiss" class="pips"></div></div>
-      <button class="icon-btn" id="btnPause" title="Pause (P)">⏸</button>
-    </div>
-
-    <div class="mission" id="mission"></div>
-
-    <div class="bossbar hidden" id="bossBar">
-      <div class="boss-face" id="bossFace"></div>
-      <div class="boss-info">
-        <div class="boss-name">DR. MASTERMIND <span id="bossRage"></span></div>
-        <div class="hp"><i id="bossHp"></i></div>
+    <!-- ===== DAILY QUEST ===== -->
+    <section id="screen-daily" class="screen">
+      <div class="card wide ach-case">
+        <div class="ach-topbar">
+          <div>
+            <h2>Misi Harian</h2>
+            <p class="muted" id="dailyProgress">Reset setiap hari</p>
+          </div>
+          <button class="ach-close" data-back aria-label="Tutup">✕</button>
+        </div>
+        <div id="dailyList" class="daily-list"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="board-wrap" id="boardWrap">
-      <div class="board" id="board"></div>
-      <div id="fxLayer"></div>
-      <div id="banner"></div>
-    </div>
-
-    <div class="status" id="status">
-      <div class="effects" id="effects"></div>
-      <div id="toast"></div>
-    </div>
-    <div class="powers" id="powers"></div>
-
-    <div class="overlay hidden" id="countdown"><div id="countNum">3</div></div>
-    <div class="overlay hidden" id="pauseOverlay">
-      <div class="card">
-        <h2>⏸ Pause</h2>
-        <button class="btn primary" id="btnResume">▶ Lanjut</button>
-        <button class="btn" id="btnRestart">🔄 Ulangi Kasus</button>
-        <button class="btn" id="btnQuit">🏠 Menu Utama</button>
+    <!-- ===== ACHIEVEMENTS & BADGES ===== -->
+    <section id="screen-ach" class="screen">
+      <div class="card wide ach-case">
+        <div class="ach-topbar">
+          <div>
+            <h2>Lencana Detektif</h2>
+            <p class="muted" id="achProgress"></p>
+          </div>
+          <button class="ach-close" data-back aria-label="Tutup">✕</button>
+        </div>
+        <div id="achGrid" class="ach-grid"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- ===== LEVEL RESULT ===== -->
-  <section id="screen-result" class="screen">
-    <div class="card wide result">
-      <div class="case-tag" id="resCase"></div>
-      <h2 id="resTitle"></h2>
-      <p class="muted" id="resSub"></p>
-      <div class="stars" id="resStars"></div>
-      <div class="big-score" id="resScore">0</div>
-      <div class="stats" id="resStats"></div>
-      <div id="resButtons"></div>
-    </div>
-  </section>
+      <div class="overlay hidden" id="achDialog">
+        <div class="card ach-modal">
+          <button class="ach-close modal-x" id="achModalClose" aria-label="Tutup">✕</button>
+          <div class="ach-modal-badge" id="achModalBadge"></div>
+          <h3 id="achModalTitle"></h3>
+          <span class="ach-tier-pill" id="achModalTier"></span>
+          <p class="ach-modal-goal" id="achModalGoal"></p>
+          <div class="ach-bar"><i id="achModalBar"></i></div>
+          <div class="ach-meta" id="achModalVal"></div>
+          <div class="ach-tiers-list" id="achModalTiers"></div>
+        </div>
+      </div>
+    </section>
 
-  <!-- ===== FINAL RESULT ===== -->
-  <section id="screen-final" class="screen">
-    <div class="card wide final">
-      <h2>🕵️ Laporan Akhir Detektif</h2>
-      <div class="rank-badge" id="finalBadge"></div>
-      <div class="rank-title" id="finalRank"></div>
-      <p class="muted">Total skor investigasi</p>
-      <div class="big-score" id="finalScore">0</div>
-      <p class="muted" id="finalHigh"></p>
-      <div class="ranks" id="finalRanks"></div>
-      <p class="muted" id="finalColl"></p>
-      <button class="btn primary" id="btnAgain">🔄 Main Lagi</button>
-      <button class="btn" id="btnFinalEncy">📖 Lihat Koleksi Monster</button>
-      <button class="btn" id="btnFinalMenu">🏠 Menu Utama</button>
-    </div>
-  </section>
+    <!-- ===== ENCYCLOPEDIA ===== -->
+    <section id="screen-ency" class="screen">
+      <div class="book">
+        <div class="dossier-tab">ENCYCLOPEDIA DETEKTIF · <span id="encyProgress">0/9</span></div>
+        <button class="book-close" data-back aria-label="Tutup Buku">✕</button>
+        <div class="book-spread" id="encyBook">
+          <div class="book-page left">
+            <div id="encyLeft" class="ency-grid"></div>
+            <div class="page-num" id="encyNumL">Hal. 1</div>
+          </div>
+          <div class="book-spine"></div>
+          <div class="book-page right">
+            <div id="encyRight" class="ency-grid"></div>
+            <div class="page-num" id="encyNumR">Hal. 2</div>
+          </div>
+          <div class="flip-sheet" id="encyFlip"></div>
+        </div>
+        <div class="book-nav">
+          <button class="book-arrow" id="encyPrev">◀ Sebelumnya</button>
+          <span class="book-indicator" id="encySpreadLabel">1 / 3</span>
+          <button class="book-arrow" id="encyNext">Selanjutnya ▶</button>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <!-- ===== HOW TO PLAY ===== -->
+    <section id="screen-how" class="screen">
+      <div class="book how">
+        <div class="dossier-tab">BUKU PANDUAN</div>
+        <div class="book-spread">
+          <div class="book-page left">
+            <div class="stamp">FIELD MANUAL</div>
+            <h2>Cara Bermain</h2>
+            <div class="how-demo">
+              <div class="demo-box good">
+                <div class="mini-stage">
+                  <div class="mini-pit"></div>
+                  <div class="mini-mask"><div class="mini-mon demo-pop" id="demoHit"></div></div>
+                  <div class="mini-hammer"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="24" height="13" rx="4" transform="rotate(-28 18 14)" fill="#ffcf4d" stroke="#3a1d00" stroke-width="3"/><path d="M21 20l16 20" stroke="#8a4f16" stroke-width="6" stroke-linecap="round"/><path d="M21 20l16 20" stroke="#c88136" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+                  <span class="mini-pop">+10</span>
+                </div>
+                <span class="tag good">PUKUL TARGET</span>
+              </div>
+              <div class="demo-box bad">
+                <div class="mini-stage">
+                  <div class="mini-pit"></div>
+                  <div class="mini-mask"><div class="mini-mon demo-peek" id="demoAvoid"></div></div>
+                  <span class="mini-x">✖</span>
+                </div>
+                <span class="tag bad">JANGAN PUKUL (-1 Nyawa)</span>
+              </div>
+            </div>
+            <div class="how-rules">
+              <div class="rule-pill"><span class="rp-ico" id="ruleHeart"></span><b>5 Nyawa</b></div>
+              <div class="rule-pill"><span class="rp-ico" id="ruleTarget"></span><b>Min. 70% Tertangkap</b></div>
+              <div class="rule-pill"><span class="rp-ico" id="ruleBoss"></span><b>Kalahkan Boss = +1 Nyawa</b></div>
+            </div>
+            <div class="page-num">Hal. 1</div>
+          </div>
+          <div class="book-spine"></div>
+          <div class="book-page right">
+            <div class="stamp">TRIK &amp; PERLENGKAPAN</div>
+            <h2>Trik Monster &amp; Item</h2>
+            <div class="how-tricks">
+              <div class="trick-item">
+                <div class="trick-art" id="demoSleepy"></div>
+                <b>Sleepy</b>
+                <small>Tunggu bangun</small>
+              </div>
+              <div class="trick-item">
+                <div class="trick-art" id="demoMimic"></div>
+                <b>Mimic</b>
+                <small>Tunggu "?" hilang</small>
+              </div>
+              <div class="trick-item">
+                <div class="trick-art" id="demoTwin"></div>
+                <b>Twin</b>
+                <small>Pukul bertanduk</small>
+              </div>
+              <div class="trick-item">
+                <div class="trick-art" id="demoBoss"></div>
+                <b>Mata Boss</b>
+                <small>Pukul mata</small>
+              </div>
+            </div>
+            <div class="power-help">
+              <div><span class="ph-ico" id="phFreeze"></span><span><b>Slow-Mo</b><small>Melambat 5 dtk</small></span></div>
+              <div><span class="ph-ico" id="phDouble"></span><span><b>Double Score</b><small>Skor x2 (6 dtk)</small></span></div>
+              <div><span class="ph-ico" id="phShield"></span><span><b>Shield</b><small>Tahan 1 salah</small></span></div>
+              <div><span class="ph-ico" id="phHeal"></span><span><b>Obat Lab</b><small>+1 Nyawa</small></span></div>
+            </div>
+            <div class="page-num">Hal. 2</div>
+          </div>
+        </div>
+        <div class="book-nav">
+          <button class="btn dossier-btn" id="btnReplayTut">▶ Coba Tutorial</button>
+          <button class="btn dossier-btn" data-back>Tutup Buku</button>
+        </div>
+      </div>
+    </section>
 
-<div id="hammer">🔨</div>
+    <!-- ===== GAMEPLAY ===== -->
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div class="hud-box" id="boxScore"><small>SKOR</small><b id="hudScore">0</b></div>
+        <div class="hud-box timer" id="boxTime"><small id="hudWave">WAVE 1</small><b id="hudTime">25</b>
+          <div class="tbar"><i id="hudTimeBar"></i></div>
+        </div>
+        <div class="hud-box" id="boxCombo"><small>COMBO</small><b id="hudCombo">0</b></div>
+        <div class="hud-box"><small>NYAWA</small>
+          <div id="hudLives" class="hearts"></div>
+        </div>
+        <button class="icon-btn" id="btnPause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="#fff"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="#fff"/></svg></button>
+      </div>
 
-<script src="game.js"></script>
+      <div class="mission" id="mission"></div>
+
+      <div class="bossbar hidden" id="bossBar">
+        <div class="boss-face" id="bossFace"></div>
+        <div class="boss-info">
+          <div class="boss-name">DR. MASTERMIND <span id="bossRage"></span></div>
+          <div class="hp"><i id="bossHp"></i></div>
+        </div>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board"></div>
+        <div id="fxLayer"></div>
+        <div id="banner"></div>
+      </div>
+
+      <div class="status" id="status">
+        <div class="effects" id="effects"></div>
+        <div id="toast"></div>
+      </div>
+
+      <div class="tut-bar hidden" id="tutBar">
+        <span class="tut-step" id="tutStep">TUR 1/5</span>
+        <b id="tutMsg">Pukul Red Rascal!</b>
+        <button class="tut-btn primary hidden" id="btnTutNext">Lanjut</button>
+      </div>
+
+      <div class="overlay hidden" id="countdown">
+        <div id="countNum">3</div>
+      </div>
+
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="go-banner">
+          <b id="goTitle">PATROLI SELESAI!</b>
+          <small id="goSub"></small>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="waveTipOverlay">
+        <div class="card wide tip-card">
+          <div class="case-tag" id="tipWaveTag">WAVE 2 · PAPAN 2×2</div>
+          <h2 id="tipTitle">Monster Baru Muncul!</h2>
+          <p class="muted" id="tipSub">Kenali dulu sebelum memukul:</p>
+          <div class="perk-timer"><i id="tipTimerBar"></i></div>
+          <div class="tip-list" id="tipCards"></div>
+          <button class="btn primary" id="btnTipReady">SIAP! (<span id="tipSec">5</span>)</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="card">
+          <div id="pauseMain">
+            <h2>Pause</h2>
+            <button class="btn primary" id="btnResume">Lanjut</button>
+            <button class="btn" id="btnRestart">Ulangi</button>
+            <button class="btn" id="btnQuit">Keluar</button>
+          </div>
+          <div id="quitConfirm" class="hidden">
+            <h2>Keluar?</h2>
+            <p class="muted" style="margin-bottom:14px;">Progres patroli ini tidak disimpan.</p>
+            <button class="btn primary" id="btnQuitYes">Ya, Keluar</button>
+            <button class="btn" id="btnQuitNo">Batal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINAL RESULT (GAME OVER) ===== -->
+    <section id="screen-final" class="screen">
+      <div class="card final">
+        <div class="new-high hidden" id="finalNewHigh">NEW HIGH SCORE!</div>
+        <h2>Patroli Selesai!</h2>
+        <div class="final-rank" id="finalRank"></div>
+        <div class="big-score" id="finalScore">0</div>
+        <p class="muted" id="finalHigh"></p>
+        <div class="stats final-stats" id="finalStats"></div>
+        <button class="btn primary" id="btnAgain">Main Lagi</button>
+        <button class="btn" id="btnFinalMenu">Menu Utama</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="hammer"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="24" height="13" rx="4" transform="rotate(-28 18 14)" fill="#ffcf4d" stroke="#3a1d00" stroke-width="3"/><path d="M21 20l16 20" stroke="#8a4f16" stroke-width="6" stroke-linecap="round"/><path d="M21 20l16 20" stroke="#c88136" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+  <script src="game.js"></script>
 </body>
+
 </html>
