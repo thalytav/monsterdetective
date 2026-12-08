@@ -1576,6 +1576,7 @@ $('#btnEncy').onclick = () => { backTarget = 'menu'; encySpread = 0; renderEncy(
 $('#encyPrev').onclick = () => { Sound.poof(); encySpread--; renderEncy(-1); };
 $('#encyNext').onclick = () => { Sound.poof(); encySpread++; renderEncy(1); };
 $('#btnHow').onclick = () => { backTarget = 'menu'; show('how'); };
+$('#btnCredits').onclick = () => { backTarget = 'menu'; show('credits'); };
 $('#btnMute').onclick = () => {
   save.muted = !save.muted;
   persist();
